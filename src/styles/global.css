@@ -135,6 +135,7 @@ section.block + section.block { padding-top: 0; }
 .event-item h3 { font-size: 19px; color: var(--navy); margin: 4px 0 6px; }
 .event-item .place { font-size: 14px; margin-bottom: 6px; }
 .event-item p { font-size: 15px; margin-bottom: 10px; }
+.event-item .reg-note { font-size: 14px; font-weight: 700; color: var(--magenta); margin: 8px 0 0; }
 .event-item.past { box-shadow: none; background: transparent; }
 .event-item.past .cal { background: #b8b4ab; }
 @media (max-width: 640px) {
@@ -142,6 +143,9 @@ section.block + section.block { padding-top: 0; }
   .event-item .cal { flex-basis: 58px; height: 64px; }
   .event-item .cal .d { font-size: 24px; }
 }
+
+.news-item .news-img { display: block; margin-top: 14px; max-width: 420px; }
+.news-item .news-img img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
 
 /* ===== 資料ライブラリ ===== */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -162,6 +166,9 @@ section.block + section.block { padding-top: 0; }
 .doc-item .desc { font-size: 14px; color: var(--ink-soft); }
 .doc-item .date { font-size: 13px; color: var(--ink-soft); margin-top: auto; }
 @media (max-width: 400px) { .doc-list { grid-template-columns: 1fr; } }
+.doc-item.soon { cursor: default; background: transparent; border-style: dashed; }
+.doc-item.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+.doc-item.soon strong { color: var(--ink-soft); }
 
 /* ===== 好事例 ===== */
 .case-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }

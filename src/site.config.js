@@ -17,7 +17,7 @@ export const SHEETS = {
 export const SITE_NAME = '全国ローターアクトラーニング委員会';
 export const SITE_SHORT = '全国RAラーニング';
 export const SITE_DESCRIPTION =
-  'RI理事と連携して、ローターアクトの活性化につながる「学び（ラーニング）」を全国34地区へ届ける委員会の公式サイトです。';
+  'ローターアクトをもっと楽しく、もっと有意義に。全国のローターアクトの本質的な活性化を後押しする委員会の公式サイトです。';
 
 // ヘッダーのメニュー。ページを増やしたらここに1行足す
 export const NAV = [

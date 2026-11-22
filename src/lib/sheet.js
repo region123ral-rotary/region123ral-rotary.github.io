@@ -90,10 +90,10 @@ export function imageUrl(u = '') {
 }
 
 // 読み込み中・エラー表示を共通化
-export async function render(el, key, fn) {
+export async function render(el, key, fn, emptyText = 'まだ掲載がありません。') {
   try {
     const rows = await loadSheet(key);
-    el.innerHTML = fn(rows) || '<p class="empty">まだ掲載がありません。</p>';
+    el.innerHTML = fn(rows) || `<p class="empty">${esc(emptyText)}</p>`;
   } catch (e) {
     el.innerHTML = `<p class="empty">データを読み込めませんでした。時間をおいて再度お試しください。</p>`;
     console.error(e);

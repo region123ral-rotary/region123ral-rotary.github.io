@@ -8,15 +8,23 @@ const byDateAsc = (k) => (a, b) => (parseDate(a[k]) ?? 0) - (parseDate(b[k]) ?? 
 export function sortNews(rows) {
   return [...rows].sort(byDateDesc('日付'));
 }
+// 画像URLは「img/〜」のようなサイト内の相対パスも使える
+const BASE = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const assetUrl = (u = '') => (/^https?:/.test(u) ? imageUrl(u) : BASE + u.replace(/^\//, ''));
+
 export function newsItem(r) {
+  const img = r['画像URL']
+    ? `<a class="news-img" href="${esc(assetUrl(r['画像URL']))}" target="_blank" rel="noopener"><img src="${esc(assetUrl(r['画像URL']))}" alt="" loading="lazy"></a>`
+    : '';
+  const hasBody = r['本文'] || img;
   const link = r['リンク']
     ? `<a class="btn-text" href="${esc(r['リンク'])}" target="_blank" rel="noopener">${esc(r['リンク名'] || '詳しく見る')} →</a>`
     : '';
   return `<article class="news-item">
     <time>${fmtDate(r['日付'])}</time>
-    <details${r['本文'] ? '' : ' class="nobody"'}>
+    <details${hasBody ? '' : ' class="nobody"'}>
       <summary>${esc(r['タイトル'])}</summary>
-      ${r['本文'] ? `<div class="body">${richText(r['本文'])}</div>` : ''}
+      ${hasBody ? `<div class="body">${r['本文'] ? richText(r['本文']) : ''}${img}</div>` : ''}
     </details>
     ${link}
   </article>`;
@@ -32,9 +40,12 @@ export function splitEvents(rows) {
 export function eventItem(r, past = false) {
   const d = parseDate(r['日付']);
   const md = d ? `<span class="m">${d.getMonth() + 1}月</span><span class="d">${d.getDate()}</span>` : esc(r['日付']);
-  const apply = !past && r['申込URL']
-    ? `<a class="btn" href="${esc(r['申込URL'])}" target="_blank" rel="noopener">申し込む</a>`
-    : '';
+  // 申込URLが無いときは、共通の登録案内の文言を出す
+  const apply = past
+    ? ''
+    : r['申込URL']
+      ? `<a class="btn" href="${esc(r['申込URL'])}" target="_blank" rel="noopener">申し込む</a>`
+      : `<p class="reg-note">各地区よりご案内の受領書式に則ってご登録ください</p>`;
   return `<article class="event-item${past ? ' past' : ''}">
     <div class="cal">${md}</div>
     <div class="info">
@@ -49,12 +60,17 @@ export function eventItem(r, past = false) {
 
 // ---- 資料ライブラリ ----
 export function libraryItem(r) {
-  return `<a class="doc-item" href="${esc(r['URL'])}" target="_blank" rel="noopener" data-cat="${esc(r['カテゴリ'])}">
+  // URLが空の資料（開発中など）はクリックできないカードにする
+  const open = r['URL']
+    ? `<a class="doc-item" href="${esc(r['URL'])}" target="_blank" rel="noopener" data-cat="${esc(r['カテゴリ'])}">`
+    : `<div class="doc-item soon" data-cat="${esc(r['カテゴリ'])}">`;
+  const close = r['URL'] ? '</a>' : '</div>';
+  return `${open}
     <span class="tag">${esc(r['カテゴリ'] || 'その他')}</span>
     <strong>${esc(r['タイトル'])}</strong>
     ${r['説明'] ? `<span class="desc">${esc(r['説明'])}</span>` : ''}
     <span class="date">${r['公開日'] ? fmtDate(r['公開日']) : ''}</span>
-  </a>`;
+  ${close}`;
 }
 
 // ---- 好事例 ----

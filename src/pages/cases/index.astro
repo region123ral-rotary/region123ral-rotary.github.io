@@ -14,5 +14,5 @@ import PageHead from '../../components/PageHead.astro';
 <script>
   import { render } from '../../lib/sheet.js';
   import { caseItem } from '../../lib/cards.js';
-  render(document.getElementById('list')!, 'cases', (rows) => [...rows].reverse().map(caseItem).join(''));
+  render(document.getElementById('list')!, 'cases', (rows) => [...rows].reverse().map(caseItem).join(''), '現在、地区より収集中です。');
 </script>

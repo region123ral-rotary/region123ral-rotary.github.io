@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
           <div><dt>アドバイザー</dt><dd><strong>RI理事</strong>ロータリーの実態に即した、正しく質の高いラーニングを</dd></div>
         </dl>
       </div>
-      <img src={base + 'img/rotary.jpg'} alt="RI理事と連携したセミナーの様子" />
+      <img src={base + 'img/about.jpg'} alt="第38回全国RA大会でのひとこま" />
     </div>
   </section>
 
@@ -42,9 +42,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
       <div class="contact">
         <h2>あなたのクラブの学びを、一緒に。</h2>
         <p>卓話のご依頼・資料のご提供・研修のご相談もお気軽にどうぞ。</p>
-        <p class="contact-to">{LINKS.contactName}<br /><a href={'mailto:' + LINKS.email}>{LINKS.email}</a></p>
         <div class="contact-btns">
-          <a class="btn" href={'mailto:' + LINKS.email}>メールで問い合わせる</a>
           {LINKS.instagram && <a class="btn ghost" href={LINKS.instagram} target="_blank" rel="noopener">Instagram</a>}
           {LINKS.litlink && <a class="btn ghost" href={LINKS.litlink} target="_blank" rel="noopener">各種リンク</a>}
         </div>
@@ -61,7 +59,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
 <style>
   .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-  .intro img { border-radius: 18px; aspect-ratio: 4 / 3; object-fit: cover; }
+  .intro img { border-radius: 18px; aspect-ratio: 3 / 2; object-fit: cover; object-position: center 30%; }
   .lead { font-size: 17px; }
   mark { background: linear-gradient(transparent 60%, var(--gold-tint) 60%); color: inherit; font-weight: 700; }
   .facts { margin: 0; display: grid; gap: 10px; }
@@ -94,8 +92,6 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
   .contact { background: var(--navy); border-top: 6px solid var(--magenta); color: var(--white); border-radius: 20px; padding: 48px 32px; text-align: center; }
   .contact h2 { font-family: var(--serif); font-size: clamp(22px, 4vw, 32px); }
-  .contact-to { font-weight: 700; }
-  .contact-to a { color: var(--gold); word-break: break-all; }
   .contact-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
   .contact .btn:first-child { background: var(--gold); color: var(--navy); }
   .contact .btn:first-child:hover { background: var(--white); }
