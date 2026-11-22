@@ -79,7 +79,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
   import { render } from '../lib/sheet.js';
   import { sortNews, newsItem, splitEvents, eventItem, instaItem } from '../lib/cards.js';
 
-  render(document.getElementById('news')!, 'news', (rows) => sortNews(rows).slice(0, 4).map(newsItem).join(''));
+  render(document.getElementById('news')!, 'news', (rows) => sortNews(rows).slice(0, 5).map(newsItem).join(''));
   render(document.getElementById('events')!, 'events', (rows) => {
     const { up } = splitEvents(rows);
     return up.length ? up.slice(0, 3).map((r) => eventItem(r)).join('') : '<p class="empty">現在予定されているイベントはありません。</p>';
