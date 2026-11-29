@@ -74,19 +74,30 @@ export function libraryItem(r) {
 }
 
 // ---- 好事例 ----
+// 詳細欄：【見出し】で始まる行は見出し、それ以外は段落にする
+function caseBody(text = '') {
+  return text.split('\n').map((l) => l.trim()).filter(Boolean)
+    .map((l) => (l.startsWith('【') ? `<h4>${esc(l)}</h4>` : `<p>${richText(l)}</p>`)).join('');
+}
 export function caseItem(r) {
-  const img = r['画像URL']
-    ? `<img src="${esc(imageUrl(r['画像URL']))}" alt="" loading="lazy">`
-    : `<div class="noimg">CASE</div>`;
+  const src = r['画像URL'] ? assetUrl(r['画像URL']) : '';
+  const img = src
+    ? `<a class="case-img" href="${esc(src)}" target="_blank" rel="noopener" title="クリックで拡大"><img src="${esc(src)}" alt="" loading="lazy"></a>`
+    : `<div class="case-img noimg">CASE</div>`;
   const more = r['記事URL']
     ? `<a class="btn-text" href="${esc(r['記事URL'])}" target="_blank" rel="noopener">記事を読む →</a>`
+    : '';
+  const detail = r['詳細']
+    ? `<details class="case-more"><summary>詳しく読む</summary><div class="body">${caseBody(r['詳細'])}</div></details>`
     : '';
   return `<article class="case-item">
     ${img}
     <div class="pad">
       <p class="meta">${esc([r['地区'], r['クラブ']].filter(Boolean).join('　'))}</p>
       <h3>${esc(r['タイトル'])}</h3>
+      ${r['実施時期'] ? `<p class="period">実施時期：${esc(r['実施時期'])}</p>` : ''}
       ${r['概要'] ? `<p>${richText(r['概要'])}</p>` : ''}
+      ${detail}
       ${more}
     </div>
   </article>`;
